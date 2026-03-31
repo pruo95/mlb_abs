@@ -229,9 +229,7 @@ abs_dataset <- purrr::imap_dfr(game_pks, function(pk, i) {
   result
 })
 
-# -----------------------------
-# ✅ FIX 2: safer fill using coalesce
-# -----------------------------
+
 abs_dataset <- abs_dataset |>
   mutate(
     original_called_strike =
