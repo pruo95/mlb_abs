@@ -26,7 +26,7 @@ library(ggpath)
 library(mlbplotR)
 
 # -----------------------------
-# Step 1: Create team lookup table
+# Create team lookup table
 # -----------------------------
 team_lookup <- tribble(
   ~team, ~abbr, ~primary_color, ~logo_url,
@@ -63,7 +63,7 @@ team_lookup <- tribble(
 )
 
 # -----------------------------
-# Step 2: Fix team name mismatches (if needed)
+# Fix team name mismatches
 # -----------------------------
 team_name_map <- c(
   "D-backs" = "Arizona Diamondbacks",
@@ -76,7 +76,7 @@ first_challenge <- first_challenge |>
   )
 
 # -----------------------------
-# Step 3: Join data
+# Join data
 # -----------------------------
 plot_data <- first_challenge |>
   left_join(team_lookup, by = c("challenge_team" = "team")) |>
@@ -86,7 +86,7 @@ plot_data <- first_challenge |>
 setdiff(unique(plot_data$challenge_team), unique(team_lookup$team))
 
 # -----------------------------
-# Step 4: Plot
+# Plot
 # -----------------------------
 ggplot(plot_data,
        aes(x = avg_first_challenge_inning,
@@ -164,7 +164,7 @@ ggplot(run_out_inning,
 ### Pretty
 
 # -----------------------------
-# Step 1: Prep data
+# Prep data
 # -----------------------------
 plot_data <- run_out_inning |>
   left_join(team_lookup, by = c("challenge_team" = "team")) |>
@@ -174,7 +174,7 @@ plot_data <- run_out_inning |>
 setdiff(unique(plot_data$challenge_team), unique(team_lookup$team))
 
 # -----------------------------
-# Step 2: Plot
+# Plot
 # -----------------------------
 ggplot(plot_data,
        aes(x = avg_run_out_inning,
